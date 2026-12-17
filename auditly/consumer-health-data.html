@@ -55,6 +55,13 @@ a { color: var(--accent); }
 .nav .links a { margin-left: 18px; font-size: 15px; text-decoration: none; color: var(--muted); }
 .nav .links a:hover { color: var(--ink); }
 
+@media (max-width: 480px) {
+  .nav { flex-direction: column; gap: 4px; padding: 8px 12px; }
+  .nav .links { display: flex; justify-content: center; flex-wrap: wrap; gap: 0 16px; }
+  .nav .links a { margin: 0; padding: 4px 0; }
+  .doc { overflow-wrap: anywhere; }
+}
+
 /* Hero */
 .hero { text-align: center; padding: 56px 24px 56px; }
 .hero h1 { font-family: var(--display); font-size: clamp(40px, 8vw, 64px); font-weight: 600; margin: 0 0 12px; letter-spacing: -0.025em; }
@@ -156,40 +163,37 @@ footer .disc { display: block; max-width: 560px; margin: 12px auto 0; color: #8E
 
   <main class="wrap doc">
     <h1>Consumer Health Data Privacy Policy</h1>
-    <p class="date">Last updated: October 23, 2026</p>
+    <p class="date">Last updated: December 17, 2026</p>
 
     <p>This Consumer Health Data Privacy Policy explains how Tablesand LLC, the maker of Auditly, handles &ldquo;consumer health data&rdquo; as that term is used under certain U.S. state laws, including the Washington My Health My Data Act and Nevada&rsquo;s consumer health data law. It supplements our main <a href="/auditly/privacy">Privacy Policy</a>.</p>
 
     <h2>What we mean by consumer health data</h2>
     <p>Some state laws treat information that relates to a person&rsquo;s health - including the supplements they take or are interested in - as consumer health data. The supplement information and optional health-context answers you enter in Auditly may fall within these definitions.</p>
 
-    <h2>How Auditly handles it</h2>
-    <ul>
-      <li><strong>Your on-device data is never collected by us.</strong> The supplements, doses, costs, goals, reports, and any health-context answers (such as medication use, pregnancy, or health conditions) you enter are stored only on your device. We have no account system and no servers that hold this data, we never receive it, and we cannot access it - so we do not collect, process, sell, or share it as those terms are used under these laws.</li>
-      <li><strong>Label text is processed only to give you the scan you asked for.</strong> When you use automatic label reading, only the text read from a product label - not your health-context answers, goals, or photos - is sent to our service provider (Google) to structure it into ingredients and doses that you then confirm. We process that text because it is necessary to provide the label-scanning feature you requested; it is used for no other purpose, is not retained by us, and is handled under terms that do not permit using it to train models or to advertise.</li>
-      <li><strong>A scanned barcode is looked up in a public database.</strong> When you scan a product&rsquo;s barcode, that barcode alone is sent to the Dietary Supplement Label Database (DSLD), a public database published by the U.S. National Institutes of Health, so the product&rsquo;s ingredients and doses can be filled in for you to confirm. Your stack, goals, health-context answers, and any identifier of you or your device are not sent, and we do not retain the lookup. Unlike Google, NIH is not acting as our processor here - it is a public agency answering a request - so we disclose it separately.</li>
-      <li><strong>We do not sell it.</strong> We never sell consumer health data. We have no mechanism for a consumer to authorize a sale, because no sale ever occurs.</li>
-      <li><strong>We do not share it, with one disclosed exception.</strong> We do not disclose consumer health data to any third party for that party&rsquo;s own use, and we have no affiliates that receive it. Google acts only as our processor, on our instructions, and never receives your health-context answers. The one disclosure to a party that is not our processor is the barcode lookup described above: it happens only when you choose to scan a barcode, it carries nothing but the barcode, and it exists solely to answer the question you asked.</li>
-      <li><strong>No geofencing.</strong> We do not use geofencing around any health-care facility, or for any other purpose.</li>
-    </ul>
+    <h2>What stays on your device</h2>
+    <p>Auditly stores your stacks, doses, prices, goals, and optional health context locally. This may include information about medications, pregnancy, or health conditions. Audits run on your device. Tablesand has no account system or server-side copy of your stack.</p>
 
-    <h2>Categories, sources, purposes, and sharing</h2>
-    <p>To the extent any information you provide is treated as consumer health data under state law, this is how we handle it:</p>
+    <h2>What can leave your device and why</h2>
+    <p>Product information can reveal which supplements you use or are considering. The following services receive information from scans or saved product entries.</p>
     <ul>
-      <li><strong>Categories that leave your device:</strong> the text of a supplement label you choose to scan (for example, ingredient names and amounts), which comes to us; and the barcode of a product you choose to scan, which goes directly to NIH and never to us. We do not receive your stack, doses, goals, reports, or health-context answers, because those never leave your device.</li>
-      <li><strong>Sources:</strong> the product label you photograph, whose text is extracted on your device before any of it is sent; and the barcode you point the camera at.</li>
-      <li><strong>Purposes:</strong> solely to structure that label text, or resolve that barcode, into ingredients and doses for your confirmation - the feature you requested. There is no secondary use.</li>
-      <li><strong>Categories we share, and with whom:</strong> we share the label text only with Google, acting as our processor, to perform that structuring. A scanned barcode goes to NIH so it can return the matching public label record. We do not share consumer health data with any third party for that party&rsquo;s own purposes, we do not sell it, and we have no affiliates that receive it.</li>
+      <li><strong>Label text.</strong> When you use automatic label reading, your device extracts text from the photo. Our cloud function and Google (Firebase and Gemini) process that text, including ingredient names and amounts, to prepare entries for your confirmation. The photo stays on your device. Tablesand does not keep the label text after processing.</li>
+      <li><strong>Scanned barcodes.</strong> Your device sends a barcode directly to the U.S. National Institutes of Health (NIH) to retrieve a matching label from its Dietary Supplement Label Database. NIH receives the network address and standard request information. See <a href="https://www.nih.gov/web-policies-notices">NIH’s policies</a>.</li>
+      <li><strong>Saved product details.</strong> Starting in Auditly 5.0, <strong>Estimate missing prices</strong> is on by default on devices using US dollars. While the app is active, it can look up unpriced products across all saved stacks, including products saved before the update. No new scan is required. For each request, your device sends up to two product barcodes or one product’s brand, name, and package count directly to UPCitemdb (api.upcitemdb.com). The provider receives your IP address. These details may reveal supplements you use. Auditly excludes your goals, dose fields, and health-context answers. Avoid personal details in product names and brands. Auditly uses the offers returned to estimate costs and potential savings.</li>
     </ul>
+    <p>These services do not receive your saved goals or health-context answers. If you share a list or export a report, the destination you choose receives that copy.</p>
 
-    <h2>Who we share data with</h2>
-    <p>We do not share consumer health data with third parties for their own use. We rely on Google (Firebase and Gemini) only as a processor to structure label text. Google acts on our instructions and does not receive your health-context answers. Separately, a barcode you scan is sent to the U.S. National Institutes of Health so its public label database can be searched; NIH receives nothing else, and does not act on our instructions.</p>
+    <h2>Recipients and retention</h2>
+    <p>Google processes label text for us. NIH and UPCitemdb receive direct requests independently. Tablesand does not retain those requests. NIH controls its server records. UPCitemdb may log IP addresses and request times. Its <a href="https://www.upcitemdb.com/privacy">privacy policy</a> describes retention for service delivery, legal obligations, disputes, and enforcement, and possible disclosures for legal or safety reasons. It gives no fixed retention period for these lookups.</p>
+    <p>We do not sell consumer health data, send it to affiliates, use it for advertising, or use geofencing.</p>
+
+    <h2>Control online lookups</h2>
+    <p>Turn off <strong>Estimate missing prices</strong> during setup or in Settings to stop future price requests. Previously saved prices remain. You can edit or clear individual estimates. To avoid sending label text or scanned barcodes, enter products manually. Manual entry alone does not disable price estimates.</p>
 
     <h2>Your rights</h2>
-    <p>If you live in a state that grants consumer-health-data rights, you may have the right to confirm whether we process your consumer health data, access it, withdraw consent and have it deleted, and appeal a decision on your request. Here is how each works given that your data stays on your device:</p>
+    <p>Depending on your state, you may have rights to confirm processing, access or delete consumer health data, withdraw consent, and appeal our response.</p>
     <ul>
-      <li><strong>Confirm and access.</strong> We can confirm that we hold no consumer health data about you on our servers - your stack, reports, and health-context answers never leave your device, and the only thing that does (label text during a scan) is not retained by us. There is therefore nothing on our side to provide; your own data stays visible to you in the app at any time.</li>
-      <li><strong>Delete and withdraw consent.</strong> You delete your data yourself in Settings, which removes it from your device. Because we keep no copy, there is nothing further for us to delete.</li>
+      <li><strong>Confirm and access.</strong> Review saved details in the app or contact us to ask about processing and recipients.</li>
+      <li><strong>Delete or withdraw consent.</strong> Use Settings to disable price estimates or delete local data. Contact us for deletion or withdrawal requests. Removing local data does not erase backups, shared copies, or records held independently by NIH or UPCitemdb.</li>
       <li><strong>Appeal.</strong> If you disagree with how we respond to a request, you may appeal by replying to our response, and we will reconsider.</li>
     </ul>
     <p>To make a request, or to have us confirm our handling, email <a href="mailto:privacy@tablesand.com">privacy@tablesand.com</a>; we will verify and respond as applicable law requires. Washington residents who believe their rights have been violated may also contact the Washington State Office of the Attorney General.</p>

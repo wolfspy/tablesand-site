@@ -55,6 +55,13 @@ a { color: var(--accent); }
 .nav .links a { margin-left: 18px; font-size: 15px; text-decoration: none; color: var(--muted); }
 .nav .links a:hover { color: var(--ink); }
 
+@media (max-width: 480px) {
+  .nav { flex-direction: column; gap: 4px; padding: 8px 12px; }
+  .nav .links { display: flex; justify-content: center; flex-wrap: wrap; gap: 0 16px; }
+  .nav .links a { margin: 0; padding: 4px 0; }
+  .doc { overflow-wrap: anywhere; }
+}
+
 /* Hero */
 .hero { text-align: center; padding: 56px 24px 56px; }
 .hero h1 { font-family: var(--display); font-size: clamp(40px, 8vw, 64px); font-weight: 600; margin: 0 0 12px; letter-spacing: -0.025em; }
@@ -156,13 +163,13 @@ footer .disc { display: block; max-width: 560px; margin: 12px auto 0; color: #8E
 
   <main class="wrap doc">
     <h1>Health Disclaimer</h1>
-    <p class="date">Last updated: June 13, 2026</p>
+    <p class="date">Last updated: December 17, 2026</p>
 
     <p>Auditly is an educational decision-support tool. It is not medical advice and is not a substitute for professional care. Using Auditly does not create a doctor-patient, pharmacist, or other professional relationship.</p>
 
     <p>Auditly does not diagnose, treat, cure, or prevent any disease or condition, and it does not provide medical clearance for any supplement or medication. All findings are generated from the information you enter and from general reference data - they are not a safety check and may be incomplete or incorrect.</p>
 
-    <p>Dietary supplements are not reviewed by the U.S. Food and Drug Administration. Nothing in this app has been evaluated by the FDA, and it is not intended to diagnose, treat, cure, or prevent any disease.</p>
+    <p>The <a href="https://www.fda.gov/food/dietary-supplements/information-consumers-using-dietary-supplements">U.S. Food and Drug Administration</a> does not approve dietary supplements for safety and effectiveness before marketing. Auditly’s product verdicts, price estimates, and potential savings do not establish that a supplement is appropriate for you.</p>
 
     <p>Do not start, stop, or change any prescribed medication or medically directed supplementation based only on this app. Always consult a qualified healthcare professional or pharmacist about your individual situation, especially if you take medications, have a health condition, are pregnant or breastfeeding, or have an upcoming procedure. If you think you may have a medical emergency, call 911 or your local emergency number.</p>
 
